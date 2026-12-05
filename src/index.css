@@ -1,0 +1,14 @@
+@import "tailwindcss";
+
+:root {
+  --text: #dcdcdc;
+  --text-sub-h: #f3bf99;
+  --text-h: #ffffff;
+  --bg: #23252c;
+  --card: #1a1b21;
+  --btn: #5093e2;
+}
+body {
+  color: var(--text-h);
+  font-family: "Inter";
+}
