@@ -1,20 +1,21 @@
 import { useState } from "react";
+import { getRecipeFromOpenai } from "../../ai";
+import IngredientsList from "./IngredientsList";
+import ModelRecipe from "./ModelRecipe";
 
 export default function MainContent() {
   const [ingredients, setIngredients] = useState([]);
+  const [recipe, setRecipe] = useState("");
+
+  async function getRecipe() {
+    const recipeMarkdown = await getRecipeFromOpenai(ingredients);
+    setRecipe(recipeMarkdown);
+  }
 
   function addIngredient(formData) {
     const newIngredient = formData.get("ingredient");
     setIngredients((prev) => [...prev, newIngredient]);
   }
-
-  function handleClick() {
-    console.log("item added");
-  }
-
-  const ingredientsListItems = ingredients.map((ingredient) => (
-    <li>{ingredient}</li>
-  ));
 
   return (
     <main className="py-10 px-5">
@@ -29,34 +30,15 @@ export default function MainContent() {
           aria-label="Add ingredient"
           className="bg-(--card) px-2.5 py-1.5 rounded-sm flex-1 min-w-40 max-w-lg border-(--btn) border"
         />
-        <button
-          onClick={handleClick}
-          className="bg-(--btn) px-2.5 py-1.75 rounded-sm border-0 before:content-['+'] before:mr-1"
-        >
+        <button className="bg-(--btn) px-2.5 py-1.75 rounded-sm border-0 before:content-['+'] before:mr-1">
           Add ingredient
         </button>
       </form>
       {ingredients.length > 0 && (
-        <section>
-          <h2 className="text-3xl font-bold my-5">Ingredients on hand:</h2>
-          <ul className="list-disc ml-10" aria-live="polite">
-            {ingredientsListItems}
-          </ul>
-          {ingredients.length > 3 && (
-            <div className="flex items-center justify-between bg-gray-700 rounded-lg p-5 mt-10">
-              <div>
-                <h3 className="font-bold mb-2.5">Ready for a recipe?</h3>
-                <p className="text-(--text)">
-                  Generate a recipe from your list of ingredients.
-                </p>
-              </div>
-              <button className="bg-(--btn) rounded-lg px-5 py-2.5">
-                Get a recipe
-              </button>
-            </div>
-          )}
-        </section>
+        <IngredientsList ingredients={ingredients} getRecipe={getRecipe} />
       )}
+
+      {recipe && <ModelRecipe recipe={recipe} />}
     </main>
   );
 }
