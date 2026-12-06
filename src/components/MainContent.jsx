@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState, useEffect } from "react";
 import { getRecipeFromOpenai } from "../../ai";
 import IngredientsList from "./IngredientsList";
 import ModelRecipe from "./ModelRecipe";
@@ -6,6 +6,13 @@ import ModelRecipe from "./ModelRecipe";
 export default function MainContent() {
   const [ingredients, setIngredients] = useState([]);
   const [recipe, setRecipe] = useState("");
+  const recipeSection = useRef(null);
+
+  useEffect(() => {
+    if (recipe !== null && recipeSection.current !== null) {
+      recipeSection.current.scrollIntoView({ behavior: "smooth" });
+    }
+  }, [recipe]);
 
   async function getRecipe() {
     const recipeMarkdown = await getRecipeFromOpenai(ingredients);
@@ -35,7 +42,11 @@ export default function MainContent() {
         </button>
       </form>
       {ingredients.length > 0 && (
-        <IngredientsList ingredients={ingredients} getRecipe={getRecipe} />
+        <IngredientsList
+          recipeSection={recipeSection}
+          ingredients={ingredients}
+          getRecipe={getRecipe}
+        />
       )}
 
       {recipe && <ModelRecipe recipe={recipe} />}
