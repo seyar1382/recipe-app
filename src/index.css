@@ -10,5 +10,8 @@
 }
 body {
   color: var(--text-h);
-  font-family: "Inter";
+  font-family: "Inter", sans-serif;
+}
+button {
+  cursor: pointer;
 }

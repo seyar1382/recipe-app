@@ -1,5 +1,5 @@
 import { useRef, useState, useEffect } from "react";
-import { getRecipeFromOpenai } from "../../ai";
+import { getRecipeFromGroq } from "../../ai";
 import IngredientsList from "./IngredientsList";
 import ModelRecipe from "./ModelRecipe";
 
@@ -15,7 +15,7 @@ export default function MainContent() {
   }, [recipe]);
 
   async function getRecipe() {
-    const recipeMarkdown = await getRecipeFromOpenai(ingredients);
+    const recipeMarkdown = await getRecipeFromGroq(ingredients);
     setRecipe(recipeMarkdown);
   }
 
